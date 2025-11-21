@@ -1,0 +1,28 @@
+services:
+  cargomanagement.api:
+    image: ${DOCKER_REGISTRY-}cargomanagementapi
+    build:
+      context: ../../..
+      dockerfile: src/Presentation/CargoManagement/CargoManagement.API/Dockerfile
+    networks:
+      - my-app-network
+    depends_on:
+      - sqlserver
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: sqlserver
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Qwerty@12"
+    networks:
+      - my-app-network
+    volumes:
+      - sql_data:/var/opt/mssqlserver
+volumes:
+  sql_data:
+    driver: local
+networks:
+  my-app-network:
+    driver: bridge

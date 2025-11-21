@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Core/">
+    <Project Path="../../Core/CargoManagement.Application/CargoManagement.Application.csproj" />
+    <Project Path="../../Core/CargoManagement.Domain/CargoManagement.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infarstructure/">
+    <Project Path="../../Infarstructure/CargoManagement.Infrastructure/CargoManagement.Infrastructure.csproj" />
+    <Project Path="../CargoManagement.Persistence/CargoManagement.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/src/Presentation/">
+    <Project Path="CargoManagement.API/CargoManagement.API.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+</Solution>
