@@ -1,9 +1,11 @@
 ﻿using CargoManagement.Domain.Common;
 using CargoManagement.Domain.Validation;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace CargoManagement.Domain.Entities
 {
-    public class PackageEntity : BaseEntity
+    public class PackageEntity : AuditableEntity
     {
         public decimal Weight { get; private set; }
         public decimal Length { get; private set; }
@@ -13,13 +15,9 @@ namespace CargoManagement.Domain.Entities
         public string SenderName { get; private set; }
         public string ReceiverName { get; private set; }
         public string ReceiverAddress { get; private set; }
-
         public string TrackingNumber { get; private set; }
 
-        public Guid CreatedByClientId { get; private set; }
-        public ClientAppEntity CreatedByClient { get; private set; }
-
-        public int? ManifestId { get; private set; }
+        public Guid? ManifestId { get; private set; }
         public ManifestEntity? Manifest { get; private set; }
 
         public PackageEntity(
@@ -29,9 +27,7 @@ namespace CargoManagement.Domain.Entities
             decimal height,
             string senderName,
             string receiverName,
-            string receiverAddress,
-            string trackingNumber,
-            Guid createdByClientId)
+            string receiverAddress)
         {
 
             SetWeight(weight);
@@ -39,8 +35,7 @@ namespace CargoManagement.Domain.Entities
             SetSenderName(senderName);
             SetReceiverName(receiverName);
             SetReceiverAddress(receiverAddress);
-            SetTrackingNumber(trackingNumber);
-            SetCreatedByClient(createdByClientId);
+            SetTrackingNumber();
         }
 
         public void SetWeight(decimal weight)
@@ -111,29 +106,41 @@ namespace CargoManagement.Domain.Entities
 
             ReceiverAddress = receiverAddress;
         }
-
-        public void SetTrackingNumber(string trackingNumber)
+        public void SetManifestId(Guid manifestId)
         {
-            if (string.IsNullOrWhiteSpace(trackingNumber))
+
+            if (manifestId == Guid.Empty)
+                throw new DomainValidationException(
+                    nameof(PackageEntity),
+                    nameof(ManifestId),
+                    "ManifestId cannot be empty.");
+
+            if (ManifestId != null)
+                throw new DomainValidationException(
+                    nameof(PackageEntity),
+                    nameof(ManifestId),
+                    "Package is already assigned to a manifest.");
+
+            ManifestId = manifestId;
+        }
+        public void SetTrackingNumber()
+        {
+            if(!string.IsNullOrWhiteSpace(TrackingNumber))
                 throw new DomainValidationException(
                     nameof(PackageEntity),
                     nameof(TrackingNumber),
-                    "Tracking number cannot be empty.");
+                    "Tracking number is already set.");
 
-            // Əgər istəsən format-check də eləyə bilərsən (məs: UR + 8 rəqəm)
+            var bytes = RandomNumberGenerator.GetBytes(8);
+            var sb = new StringBuilder(10);
+            sb.Append("UR");
 
-            TrackingNumber = trackingNumber;
-        }
+            foreach (var b in bytes)
+            {
+                sb.Append((b % 10).ToString());         
+            }
 
-        public void SetCreatedByClient(Guid clientId)
-        {
-            if (clientId == Guid.Empty)
-                throw new DomainValidationException(
-                    nameof(ManifestEntity),
-                    nameof(CreatedByClientId),
-                    "CreatedByClientId cannot be empty.");
-
-            CreatedByClientId = clientId;
+            TrackingNumber = sb.ToString();
         }
     }
 }

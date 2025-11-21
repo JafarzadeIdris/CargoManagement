@@ -4,4 +4,6 @@ global using AutoMapper;
 global using CargoManagement.Application.Abstraction.Command;
 global using CargoManagement.Application.Error;
 global using CargoManagement.Application.Common;
- 
+global using CargoManagement.Application.Abstraction.Repository;
+global using CargoManagement.Domain.Entities;
+global using CargoManagement.Application.Abstraction.Query;

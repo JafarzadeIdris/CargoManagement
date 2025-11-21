@@ -14,6 +14,10 @@ namespace CargoManagement.Infrastructure
 
             services.AddScoped<ITokenProvider, JwtTokenProvider>();
 
+            services.AddHttpContextAccessor();
+
+            services.AddScoped<ICurrentUserService, CurrentUserService>();
+
             return services;
         }
     }

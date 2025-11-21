@@ -1,9 +1,10 @@
 ﻿using CargoManagement.Domain.Common;
 using CargoManagement.Domain.Validation;
+using System.Security.Cryptography;
 
 namespace CargoManagement.Domain.Entities
 {
-    public class ManifestEntity : BaseEntity
+    public class ManifestEntity : AuditableEntity
     {
         public string ManifestNumber { get; private set; }  
         public string FlightNumber { get; private set; }
@@ -13,40 +14,24 @@ namespace CargoManagement.Domain.Entities
 
         public decimal TotalWeight { get; private set; }
 
-        public Guid CreatedByClientId { get; private set; }
-        public ClientAppEntity CreatedByClient { get; private set; }
-
         public ICollection<PackageEntity> Packages { get; private set; }
 
         public ManifestEntity(
-            string manifestNumber,
+           
             string flightNumber,
             string departureAirport,
             string arrivalAirport,
             DateTime departureDate,
-            decimal totalWeight,
-            Guid createdByClientId)
+            decimal totalWeight)
         {
             Packages = new List<PackageEntity>();
 
-            SetManifestNumber(manifestNumber);
+            SetManifestNumber();
             SetFlightNumber(flightNumber);
             SetDepartureAirport(departureAirport);
             SetArrivalAirport(arrivalAirport);
             SetDepartureDate(departureDate);
             SetTotalWeight(totalWeight);
-            SetCreatedByClient(createdByClientId);
-        }
-
-        public void SetManifestNumber(string manifestNumber)
-        {
-            if (string.IsNullOrWhiteSpace(manifestNumber))
-                throw new DomainValidationException(
-                    nameof(ManifestEntity),
-                    nameof(ManifestNumber),
-                    "Manifest number cannot be empty.");
-
-            ManifestNumber = manifestNumber;
         }
 
         public void SetFlightNumber(string flightNumber)
@@ -96,7 +81,6 @@ namespace CargoManagement.Domain.Entities
 
         public void SetDepartureDate(DateTime departureDate)
         {
-            // Keçmiş tarixə blok qoymaq istəsən, burda eləyə bilərsən
             DepartureDate = departureDate;
         }
 
@@ -111,15 +95,19 @@ namespace CargoManagement.Domain.Entities
             TotalWeight = totalWeight;
         }
 
-        public void SetCreatedByClient(Guid clientId)
+        public void SetManifestNumber()
         {
-            if (clientId == Guid.Empty)
+            if (!string.IsNullOrWhiteSpace(ManifestNumber))
                 throw new DomainValidationException(
                     nameof(ManifestEntity),
-                    nameof(CreatedByClientId),
-                    "CreatedByClientId cannot be empty.");
+                    nameof(ManifestNumber),
+                    "ManifestNumber number is already set.");
 
-            CreatedByClientId = clientId;
+            var datePart = DateTime.Now.ToString("yyyyMMdd");
+
+            var randomPart = RandomNumberGenerator.GetInt32(0, 10000).ToString("D4");
+
+            ManifestNumber = $"AWB-{datePart}-{randomPart}";
         }
     }
 }

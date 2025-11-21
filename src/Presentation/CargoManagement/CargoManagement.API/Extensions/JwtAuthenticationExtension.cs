@@ -13,24 +13,24 @@ namespace CargoManagement.API.Extensions
         {
             services.AddSwaggerGen(options =>
             {
-                var jwtSecurityScheme = new OpenApiSecurityScheme
+                options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
                     Name = "Authorization",
-                    Description = "Enter: Bearer {your JWT token} Example: Bearer eyJhbGci...",
                     In = ParameterLocation.Header,
-                    Type = SecuritySchemeType.Http,
+                    Type = SecuritySchemeType.ApiKey,
                     Scheme = "Bearer",
                     BearerFormat = "JWT",
-                    Reference = new OpenApiReference
-                    {
-                        Id = "Bearer",
-                        Type = ReferenceType.SecurityScheme
-                    }
-                };
+                    Description = "Enter 'Bearer' [space] and then your valid token in the text input below.\r\n\r\nExample: \"Bearer eyJhbGci...\"",
+                });
 
-                options.AddSecurityDefinition("Bearer", jwtSecurityScheme);
-
-                options.AddSecurityRequirement(new OpenApiSecurityRequirement {{ jwtSecurityScheme, Array.Empty<string>() }});
+            options.AddSecurityRequirement(new OpenApiSecurityRequirement {{
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Id = "Bearer",
+                    Type = ReferenceType.SecurityScheme
+                } }, Array.Empty<string>()} });
             });
 
 

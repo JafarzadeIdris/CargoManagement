@@ -1,6 +1,4 @@
 ﻿using CargoManagement.Application.Abstraction.Auth;
-using CargoManagement.Application.Abstraction.Repository;
-using CargoManagement.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 
 namespace CargoManagement.Application.Features.Auth.GenerateToken

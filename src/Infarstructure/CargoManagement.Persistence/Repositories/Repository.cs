@@ -1,4 +1,5 @@
-﻿using CargoManagement.Application.Abstraction.Repository;
+﻿using CargoManagement.Application.Abstraction.Auth;
+using CargoManagement.Application.Abstraction.Repository;
 using CargoManagement.Domain.Common;
 using System.Linq.Expressions;
 
@@ -7,13 +8,22 @@ namespace CargoManagement.Persistence.Repositories
     public class Repository<TEntity> : IRepository<TEntity> where TEntity : BaseEntity
     {
         protected readonly CargoManagementDbContext _context;
-        public Repository(CargoManagementDbContext context)
+        private readonly ICurrentUserService _currentUserService;
+        public Repository(CargoManagementDbContext context, ICurrentUserService currentUserService)
         {
             _context = context;
+            _currentUserService = currentUserService;
         }
 
         public async Task AddAsync(TEntity entity, CancellationToken cancellationToken)
         {
+            if (entity is AuditableEntity auditableEntity)
+            {
+                var clientId = _currentUserService.UserId;
+                if (clientId is not null)
+                    auditableEntity.CreatedByClientId = clientId.Value;
+            }
+
             await _context.Set<TEntity>().AddAsync(entity, cancellationToken);
         }
 

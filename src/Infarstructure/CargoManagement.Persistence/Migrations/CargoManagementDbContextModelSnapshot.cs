@@ -93,8 +93,6 @@ namespace CargoManagement.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CreatedByClientId");
-
                     b.ToTable("Manifests");
                 });
 
@@ -116,10 +114,7 @@ namespace CargoManagement.Persistence.Migrations
                     b.Property<decimal>("Length")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int?>("ManifestId")
-                        .HasColumnType("int");
-
-                    b.Property<Guid?>("ManifestId1")
+                    b.Property<Guid?>("ManifestId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("ReceiverAddress")
@@ -149,37 +144,16 @@ namespace CargoManagement.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CreatedByClientId");
-
-                    b.HasIndex("ManifestId1");
+                    b.HasIndex("ManifestId");
 
                     b.ToTable("Packages");
                 });
 
-            modelBuilder.Entity("CargoManagement.Domain.Entities.ManifestEntity", b =>
-                {
-                    b.HasOne("CargoManagement.Domain.Entities.ClientAppEntity", "CreatedByClient")
-                        .WithMany()
-                        .HasForeignKey("CreatedByClientId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("CreatedByClient");
-                });
-
             modelBuilder.Entity("CargoManagement.Domain.Entities.PackageEntity", b =>
                 {
-                    b.HasOne("CargoManagement.Domain.Entities.ClientAppEntity", "CreatedByClient")
-                        .WithMany()
-                        .HasForeignKey("CreatedByClientId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("CargoManagement.Domain.Entities.ManifestEntity", "Manifest")
                         .WithMany("Packages")
-                        .HasForeignKey("ManifestId1");
-
-                    b.Navigation("CreatedByClient");
+                        .HasForeignKey("ManifestId");
 
                     b.Navigation("Manifest");
                 });

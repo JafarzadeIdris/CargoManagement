@@ -11,7 +11,9 @@
   <Folder Name="/src/Presentation/">
     <Project Path="CargoManagement.API/CargoManagement.API.csproj" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="../../../tests/CargoManagement.Tests.Unit/CargoManagement.Tests.Unit.csproj" Id="96d8e48e-3ace-492b-8e04-75a67055ae77" />
+  </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>
