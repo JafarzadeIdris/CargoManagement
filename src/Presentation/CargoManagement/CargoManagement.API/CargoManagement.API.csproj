@@ -23,7 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\Core\CargoManagement.Application\CargoManagement.Application.csproj" />
     <ProjectReference Include="..\..\..\Infarstructure\CargoManagement.Infrastructure\CargoManagement.Infrastructure.csproj" />
-    <ProjectReference Include="..\..\CargoManagement.Persistence\CargoManagement.Persistence.csproj" />
+    <ProjectReference Include="..\..\..\Infarstructure\CargoManagement.Persistence\CargoManagement.Persistence.csproj" />
   </ItemGroup>
 
 </Project>
