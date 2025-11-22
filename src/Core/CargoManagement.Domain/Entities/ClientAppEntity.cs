@@ -10,6 +10,13 @@ namespace CargoManagement.Domain.Entities
         public string ClientSecretHash { get; private set; }
         public bool IsActive { get; private set; }
 
+        public ClientAppEntity(string name, string clientId, bool isActive = true)
+        {
+            SetName(name);
+            SetClientId(clientId);
+            SetIsActive(isActive);
+        }
+
         public ClientAppEntity(string name, string clientId, string clientSecretHash, bool isActive = true)
         {
             SetName(name);

@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CargoManagement.API.Controllers
 {
-    //[Authorize]
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class PackageController(ISender sender) : ControllerBase

@@ -41,6 +41,8 @@ namespace CargoManagement.Persistence.EntityConfiguration
             builder.Property(x => x.TrackingNumber)
                 .IsRequired()
                 .HasMaxLength(50);
+            builder.HasIndex(x => x.TrackingNumber)
+                .IsUnique();
 
             builder.HasOne(x => x.Manifest)
                    .WithMany(x => x.Packages)

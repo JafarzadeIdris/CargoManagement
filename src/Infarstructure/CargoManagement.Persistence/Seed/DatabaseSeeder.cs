@@ -12,7 +12,6 @@ namespace CargoManagement.Persistence.Seed
                 var clientApp = new ClientAppEntity(
                     name: "CargoApp",
                     clientId: "CargoManagement",
-                    clientSecretHash:"Test",
                     isActive: true
                 );
                 var clientSecretHash = passwordHasher.HashPassword(clientApp, "SuperSecretPassword123!");
@@ -31,10 +30,8 @@ namespace CargoManagement.Persistence.Seed
                 foreach (var package in packages)
                 {
                     package.CreatedByClientId = clientApp.Id;
-                    package.CreatedDate = DateTime.UtcNow;
-
-                    context.Packages.Add(package);
                 }
+                context.Packages.AddRange(packages);
 
                 context.SaveChanges();
             }

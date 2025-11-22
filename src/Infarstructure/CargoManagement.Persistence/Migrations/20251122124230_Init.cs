@@ -16,9 +16,9 @@ namespace CargoManagement.Persistence.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ClientId = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ClientSecretHash = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    ClientId = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    ClientSecretHash = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true)
@@ -33,12 +33,12 @@ namespace CargoManagement.Persistence.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ManifestNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FlightNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    DepartureAirport = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ArrivalAirport = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ManifestNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    FlightNumber = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    DepartureAirport = table.Column<string>(type: "nchar(3)", fixedLength: true, maxLength: 3, nullable: false),
+                    ArrivalAirport = table.Column<string>(type: "nchar(3)", fixedLength: true, maxLength: 3, nullable: false),
                     DepartureDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    TotalWeight = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    TotalWeight = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     CreatedByClientId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
@@ -53,14 +53,14 @@ namespace CargoManagement.Persistence.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Weight = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Length = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Width = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Height = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    SenderName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ReceiverName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ReceiverAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    TrackingNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Weight = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Length = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Width = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Height = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    SenderName = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    ReceiverName = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    ReceiverAddress = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    TrackingNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     ManifestId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -73,13 +73,26 @@ namespace CargoManagement.Persistence.Migrations
                         name: "FK_Packages_Manifests_ManifestId",
                         column: x => x.ManifestId,
                         principalTable: "Manifests",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Manifests_ManifestNumber",
+                table: "Manifests",
+                column: "ManifestNumber",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Packages_ManifestId",
                 table: "Packages",
                 column: "ManifestId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Packages_TrackingNumber",
+                table: "Packages",
+                column: "TrackingNumber",
+                unique: true);
         }
 
         /// <inheritdoc />

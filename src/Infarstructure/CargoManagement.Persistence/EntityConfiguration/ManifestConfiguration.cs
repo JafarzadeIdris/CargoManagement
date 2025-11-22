@@ -13,6 +13,8 @@ namespace CargoManagement.Persistence.EntityConfiguration
             builder.Property(x => x.ManifestNumber)
                 .IsRequired()
                 .HasMaxLength(50);
+            builder.HasIndex(x => x.ManifestNumber)
+                 .IsUnique();
 
             builder.Property(x => x.FlightNumber)
                 .IsRequired()
